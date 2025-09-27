@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Loan Eligibility Prediction</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/modern-normalize/modern-normalize.min.css" rel="stylesheet">
+  <style>
+    body { font-family: Inter, system-ui, Arial; max-width: 820px; margin: 30px auto; padding: 20px; }
+    label { display:block; margin-top:12px; font-weight:600; }
+    input, select { width:100%; padding:8px; margin-top:6px; border-radius:6px; border:1px solid #ddd; }
+    .row { display:flex; gap:12px; }
+    .row > div { flex:1; }
+    button { margin-top:16px; padding:10px 16px; border-radius:8px; border:0; background:#0b63d6; color:white; font-weight:600; cursor:pointer; }
+    .result { margin-top:18px; padding:12px; border-radius:8px; border:1px solid #eee; background:#fafafa; }
+  </style>
+</head>
+<body>
+  <h1>Loan Eligibility Prediction</h1>
+  <p>Fill applicant details and click Predict.</p>
+
+  <form id="loanForm" onsubmit="return handleSubmit(event)">
+    <div class="row">
+      <div>
+        <label>Gender</label>
+        <select id="Gender" required>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+      <div>
+        <label>Married</label>
+        <select id="Married" required>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+      <div>
+        <label>Dependents</label>
+        <select id="Dependents" required>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3+">3+</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Education</label>
+        <select id="Education" required>
+          <option value="Graduate">Graduate</option>
+          <option value="Not Graduate">Not Graduate</option>
+        </select>
+      </div>
+      <div>
+        <label>Self Employed</label>
+        <select id="Self_Employed" required>
+          <option value="No">No</option>
+          <option value="Yes">Yes</option>
+        </select>
+      </div>
+      <div>
+        <label>Credit History</label>
+        <select id="Credit_History" required>
+          <option value="1">1 (Good)</option>
+          <option value="0">0 (None)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Applicant Income</label>
+        <input id="ApplicantIncome" type="number" value="3000" step="1" required />
+      </div>
+      <div>
+        <label>Coapplicant Income</label>
+        <input id="CoapplicantIncome" type="number" value="0" step="1" />
+      </div>
+      <div>
+        <label>Loan Amount (in thousands)</label>
+        <input id="LoanAmount" type="number" value="128" step="0.1" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Loan Amount Term (days)</label>
+        <input id="Loan_Amount_Term" type="number" value="360" step="1" />
+      </div>
+      <div>
+        <label>Property Area</label>
+        <select id="Property_Area">
+          <option value="Semiurban">Semiurban</option>
+          <option value="Urban">Urban</option>
+          <option value="Rural">Rural</option>
+        </select>
+      </div>
+      <div style="align-self:end">
+        <button type="submit">Predict</button>
+      </div>
+    </div>
+  </form>
+
+  <div id="output" class="result" style="display:none;"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
