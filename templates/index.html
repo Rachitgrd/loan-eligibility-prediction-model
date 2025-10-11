@@ -9,10 +9,23 @@
     body { font-family: Inter, system-ui, Arial; max-width: 820px; margin: 30px auto; padding: 20px; }
     label { display:block; margin-top:12px; font-weight:600; }
     input, select { width:100%; padding:8px; margin-top:6px; border-radius:6px; border:1px solid #ddd; }
-    .row { display:flex; gap:12px; }
-    .row > div { flex:1; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .row > div { flex:1; min-width: 180px; }
     button { margin-top:16px; padding:10px 16px; border-radius:8px; border:0; background:#0b63d6; color:white; font-weight:600; cursor:pointer; }
+    button:hover { background:#094da8; }
     .result { margin-top:18px; padding:12px; border-radius:8px; border:1px solid #eee; background:#fafafa; }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+      border-top: 1px solid #eee;
+      padding-top: 12px;
+    }
+    footer span {
+      font-weight: 600;
+      color: #0b63d6;
+    }
   </style>
 </head>
 <body>
@@ -105,6 +118,10 @@
   </form>
 
   <div id="output" class="result" style="display:none;"></div>
+
+  <footer>
+    Developed with ❤️ by <span>Rachit Agrawal</span>
+  </footer>
 
   <script src="/static/script.js"></script>
 </body>
